@@ -31,7 +31,10 @@ aside .role{color:var(--muted);font-size:.95rem;margin-top:.4rem}
 nav ul{list-style:none;padding:0;display:grid;gap:.4rem;margin-top:2.5rem}
 nav a{text-decoration:none;color:var(--muted);padding:.2rem 0;display:inline-block;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current="true"]{color:var(--ink);border-color:var(--accent)}
-.socials{display:flex;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+.socials{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
+.socials a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none}
+.socials a:hover{color:var(--accent)}
+.socials svg{width:1.2em;height:1.2em;fill:currentColor}
 main{padding:3rem 0 5rem}
 section{padding:2.5rem 0;border-top:1px solid var(--line)}
 section:first-child{border-top:0;padding-top:0}
@@ -89,8 +92,8 @@ footer{color:var(--muted);font-size:.9rem;padding-top:2rem}
     </div>
     <div class="socials">
       <!-- Replace the # links with your real profiles -->
-      <a href="https://github.com/Shreesha04">GitHub</a>
-      <a href="https://www.linkedin.com/in/shreesha-r/">LinkedIn</a>
+      <a href="https://github.com/Shreesha04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/shreesha-r/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> LinkedIn</a>
     </div>
   </aside>
 
@@ -126,19 +129,16 @@ footer{color:var(--muted);font-size:.9rem;padding-top:2rem}
           <h3>Reinforcement Enabled Physics Informed Neural Networks</h3>
           <p>A reinforcement learning enabled Physics-Informed Neural Network that solves complex, higher-order fluid dynamics equations by building the governing physical laws into training. It generates numerical solutions and graphs of the results automatically, for equations that are hard to solve analytically.</p>
           <p class="tags">Reinforcement learning, PINN, Python</p>
-          <a class="more" href="https://github.com/Shreesha04">View on GitHub</a>
         </article>
         <article class="project">
           <h3>Mobile Vision Transformers for Paddy Disease Classification</h3>
           <p>A system that identifies paddy diseases from leaf images using Mobile Vision Transformers. I used LIME for explainable AI, so the model's predictions can be checked against the leaf features that drove them.</p>
           <p class="tags">MViT, Explainable AI, LIME, Python</p>
-          <a class="more" href="https://github.com/Shreesha04">View on GitHub</a>
         </article>
         <article class="project">
           <h3>Inventory Management System</h3>
           <p>A Python system that organizes employee, product, and sales data. It supports search and retrieval and generates sales insights to help with stock and product decisions.</p>
           <p class="tags">Python</p>
-          <a class="more" href="https://github.com/Shreesha04">View on GitHub</a>
         </article>
       </div>
     </section>
@@ -184,7 +184,7 @@ footer{color:var(--muted);font-size:.9rem;padding-top:2rem}
       </form>
     </section>
 
-    <footer>© <span id="y"></span> Shreesha R</footer>
+    <footer>© <span id="y"></span> Shreesha</footer>
   </main>
 </div>
 <script>
