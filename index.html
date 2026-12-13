@@ -3,199 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0E1A">
 <title>Shreesha R – Portfolio</title>
 <meta name="description" content="Portfolio of Shreesha R, Information Science graduate focused on machine learning and AI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👋</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* ====== EDIT COLORS HERE ====== */
-:root{
-  --bg:#EDF1F5; --surface:#FFFFFF; --ink:#14213D; --muted:#55627A;
-  --line:#CBD5E1; --accent:#2F4BFF; --accent-ink:#FFFFFF;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0E1424; --surface:#151D33; --ink:#E8EDF7; --muted:#9AA8C2; --line:#27324D; --accent:#7C93FF; --accent-ink:#0E1424;}
-}
+:root{color-scheme:dark;--bg:#0A0E1A;--bg2:#10162A;--card:#121933;--line:rgba(255,255,255,.1);--ink:#EAF0FF;--muted:#9AA6C4;--v:#7C5CFF;--c:#22D3EE;--p:#FF5C93;--grad:linear-gradient(120deg,var(--v),var(--c) 55%,var(--p));--btn:linear-gradient(120deg,#6D4DFF,#E0457F)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+body{background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden;overflow-wrap:break-word}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4rem;max-width:1080px;margin:0 auto;padding:0 1.5rem}
-aside{position:sticky;top:0;align-self:start;padding:3rem 0;height:100vh;display:flex;flex-direction:column;justify-content:space-between}
-aside .name{font:800 1.6rem "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
-aside .role{color:var(--muted);font-size:.95rem;margin-top:.4rem}
-nav ul{list-style:none;padding:0;display:grid;gap:.4rem;margin-top:2.5rem}
-nav a{text-decoration:none;color:var(--muted);padding:.2rem 0;display:inline-block;border-bottom:2px solid transparent}
-nav a:hover,nav a[aria-current="true"]{color:var(--ink);border-color:var(--accent)}
-.socials{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
-.socials a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none}
-.socials a:hover{color:var(--accent)}
-.socials svg{width:1.2em;height:1.2em;fill:currentColor}
-main{padding:3rem 0 5rem}
-section{padding:2.5rem 0;border-top:1px solid var(--line)}
-section:first-child{border-top:0;padding-top:0}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;margin-bottom:1.5rem}
-h2{font-size:1.9rem;font-weight:700;margin-bottom:1.2rem}
-h3{font-size:1.2rem;font-weight:700}
-.lead{font-size:1.25rem;max-width:34rem}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding:0 1.25rem}
+.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+.gt{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 7s ease infinite}
+@keyframes shift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{50%{opacity:0}}
+
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,14,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:.2rem 0;border-bottom:2px solid transparent;transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--c)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:.4rem .7rem;font:inherit;cursor:pointer}
+
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;padding:6.5rem 0 3rem;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.tag{font:500 .85rem "JetBrains Mono",monospace;color:var(--c);margin-bottom:1rem}
+h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:800;margin-bottom:1rem}
+.rl{font:500 1.15rem "JetBrains Mono",monospace;color:var(--muted);min-height:1.8em}
+.rl b{color:var(--ink);font-weight:500}
+.cur{color:var(--c);animation:blink 1s steps(1) infinite}
+.lead{font-size:1.15rem;max-width:34rem;margin:1.2rem 0 2rem;color:#C9D3EC}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:99px;font:500 1rem "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--c)}
+.btn.p{background:var(--btn);border:0;color:#fff;font-weight:500}
+.btn.p:hover{box-shadow:0 10px 30px rgba(124,92,255,.5)}
+.soc{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}
+.photo{position:relative;width:clamp(210px,32vw,340px);aspect-ratio:1;margin:auto}
+.photo::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--v),var(--c),var(--p),var(--v));animation:spin 8s linear infinite}
+.photo::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.32),transparent 65%);z-index:-1}
+.photo .in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--bg2);z-index:1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ini{display:none;place-items:center;width:100%;height:100%;font:800 clamp(3rem,9vw,5rem) "Bricolage Grotesque",sans-serif}
+.chip{position:absolute;z-index:2;font:500 .8rem "JetBrains Mono",monospace;padding:.4rem .8rem;border-radius:99px;background:rgba(18,25,51,.92);border:1px solid var(--line);animation:float 5s ease-in-out infinite}
+
+section{padding:5.5rem 0}
+.eb{font:500 .85rem "JetBrains Mono",monospace;color:var(--c);margin-bottom:.6rem}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;margin-bottom:2.2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.6);box-shadow:0 16px 40px rgba(124,92,255,.18)}
+.stat{text-align:center}
+.stat b{display:block;font:800 clamp(2rem,5vw,3rem) "Bricolage Grotesque",sans-serif}
 .muted{color:var(--muted)}
-.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:500;border:2px solid var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn:hover{transform:translateY(-1px)}
-.skills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
-.skills li{background:var(--surface);border:1px solid var(--line);padding:.3rem .8rem;border-radius:99px;font-size:.95rem}
-.item{display:grid;gap:.3rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.item .meta{color:var(--muted);font-size:.9rem}
-.item a.more{color:var(--accent);font-weight:500}
-.projects{display:grid;gap:1rem}
-.project{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:1.3rem 1.4rem;border-radius:4px}
-.project p{margin:.4rem 0 .8rem}
-.tags{font-size:.85rem;color:var(--muted)}
-form{display:grid;gap:.8rem;max-width:30rem}
-label{font-weight:500;font-size:.95rem}
-input,textarea{width:100%;padding:.7rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
-textarea{min-height:120px}
-button.btn{cursor:pointer;font:inherit;font-weight:500;justify-self:start}
-footer{color:var(--muted);font-size:.9rem;padding-top:2rem}
+.tl{position:relative;padding-left:2rem;border-left:2px solid var(--line);display:grid;gap:2rem}
+.it{position:relative}
+.it::before{content:"";position:absolute;left:calc(-2rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg),0 0 16px var(--c)}
+.it h3{font-size:1.35rem;margin-bottom:.2rem}
+.it .m{font:500 .82rem "JetBrains Mono",monospace;color:var(--c);margin-bottom:.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pj::before{content:"";display:block;height:4px;width:48px;border-radius:4px;background:var(--grad);margin-bottom:1.1rem;transition:width .5s}
+.pj:hover::before{width:100%}
+.pj .n{font:800 3rem "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);line-height:1;margin-bottom:.6rem}
+.pj h3{font-size:1.2rem;margin-bottom:.6rem}
+.pj p{color:#C0CBE4;font-size:.98rem}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tg span{font:500 .75rem "JetBrains Mono",monospace;color:var(--c);background:rgba(34,211,238,.08);border-radius:6px;padding:.2rem .55rem}
+.sk{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0}
+.sk li{padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);transition:transform .2s,border-color .2s,box-shadow .2s}
+.sk li:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 8px 24px rgba(34,211,238,.18)}
+.eg{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.eg .wide{grid-column:span 2}
+.eg h3{font-size:1.2rem;margin-bottom:.3rem}
+.eg .k{font:500 .75rem "JetBrains Mono",monospace;color:var(--p);margin-bottom:.6rem;display:block}
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:start}
+.cg .big{font-size:1.1rem;color:#C9D3EC;margin-bottom:1.4rem}
+form{display:grid;gap:1rem}
+label{font-weight:500;font-size:.92rem;display:block;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.8rem 1rem;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.92rem;text-align:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
 @media (max-width:820px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 1.25rem}
-  aside{position:static;height:auto;padding:1.5rem 0 0;gap:1rem;min-width:0}
-  nav ul{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:1rem}
-  .socials{margin-top:.5rem}
-  main{padding-top:1.5rem;min-width:0}
-  body{font-size:1rem}
-  .lead{font-size:1.1rem}
-  h2{font-size:1.6rem}
-  section{padding:2rem 0}
-  .project{padding:1.1rem 1.1rem}
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:rgba(10,14,26,.97);border-bottom:1px solid var(--line);padding:1rem 1.25rem;display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.9rem}
+  .hg,.cg{grid-template-columns:1fr;gap:2rem}
+  .photo{order:-1;width:clamp(180px,52vw,240px)}
+  .hero{padding-top:5.5rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .eg{grid-template-columns:1fr}
+  .eg .wide{grid-column:auto}
+  section{padding:3.5rem 0}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="wrap">
-  <aside>
-    <div>
-      <div class="name">Shreesha R</div>
-      <p class="role">B.E. Information Science</p>
-      <nav aria-label="Sections">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="li" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Shreesha<span class="gt">.</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="about">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="w hg">
+      <div>
+        <p class="tag">&lt;hello world /&gt;</p>
+        <h1>Hi, I’m <span class="gt">Shreesha.</span></h1>
+        <p class="rl">Working on <b id="rot"></b><span class="cur">|</span></p>
+        <p class="lead">I’m an Information Science graduate who builds machine learning models for real problems, from plant disease detection to cancer classification and fluid dynamics. I enjoy making model results easy to understand and use.</p>
+        <div class="row">
+          <a class="btn p" href="#contact">Get in touch</a>
+          <a class="btn" href="resume.pdf" download>Download resume</a>
+          <a class="btn soc" href="https://github.com/Shreesha04" aria-label="GitHub"><svg class="ic"><use href="#gh"/></svg></a>
+          <a class="btn soc" href="https://www.linkedin.com/in/shreesha-r/" aria-label="LinkedIn"><svg class="ic"><use href="#li"/></svg></a>
+        </div>
+      </div>
+      <div class="photo">
+        <div class="in">
+          <!-- Add your photo to the same folder and name it photo.jpg -->
+          <img src="photo.jpg" alt="Photo of Shreesha" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <span class="ini gt">SR</span>
+        </div>
+        <span class="chip" style="top:6%;left:-8%">Machine Learning</span>
+        <span class="chip" style="bottom:14%;right:-10%;animation-delay:-2s">Python</span>
+        <span class="chip" style="bottom:-2%;left:6%;animation-delay:-3.5s">Explainable AI</span>
+      </div>
     </div>
-    <div class="socials">
-      <!-- Replace the # links with your real profiles -->
-      <a href="https://github.com/Shreesha04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
-      <a href="https://www.linkedin.com/in/shreesha-r/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> LinkedIn</a>
+  </section>
+
+  <div class="w">
+    <div class="stats">
+      <div class="card stat rv"><b class="gt" data-count="2">0</b><span class="muted">Research internships</span></div>
+      <div class="card stat rv"><b class="gt" data-count="3">0</b><span class="muted">Projects built</span></div>
+      <div class="card stat rv"><b class="gt" data-count="2">0</b><span class="muted">IBM certificates</span></div>
+      <div class="card stat rv"><b class="gt" data-count="7.8" data-dec="1">0</b><span class="muted">CGPA in B.E.</span></div>
     </div>
-  </aside>
+  </div>
 
-  <main>
-    <section id="about">
-      <h1>Hi, I'm Shreesha.</h1>
-      <p class="lead">I'm an Information Science graduate who builds machine learning models for real problems, from plant disease detection to cancer classification and fluid dynamics. I enjoy making model results easy to understand and use.</p>
-      <div class="btns">
-        <a class="btn primary" href="#contact">Get in touch</a>
-        <!-- Put your resume PDF in the same folder and name it resume.pdf -->
-        <a class="btn" href="resume.pdf" download>Download resume</a>
+  <section id="experience">
+    <div class="w">
+      <p class="eb rv">// experience</p>
+      <h2 class="rv">Where I’ve worked</h2>
+      <div class="tl">
+        <div class="it rv">
+          <p class="m">Jun 2024 – Dec 2024</p>
+          <h3>Research Intern, CIIRC</h3>
+          <p class="muted">Centre for Incubation, Innovation, Research and Consultancy</p>
+          <p>Worked on Paddy Doctor, a plant disease classification project. I built and tested machine learning models for real agricultural use, covering data preprocessing, training, validation, and performance tuning.</p>
+        </div>
+        <div class="it rv">
+          <p class="m">Aug 2024 – Oct 2024</p>
+          <h3>Research Intern, CSIR-4PI</h3>
+          <p class="muted">CSIR Fourth Paradigm Institute</p>
+          <p>Worked on a capsule network architecture for breast cancer detection, and implemented a two-class model that separates benign from malignant cases.</p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="item">
-        <h3>Research Intern, CIIRC</h3>
-        <span class="meta">Centre for Incubation, Innovation, Research and Consultancy · Jun 2024 – Dec 2024</span>
-        <p>Worked on Paddy Doctor, a plant disease classification project. I built and tested machine learning models for real agricultural use, covering data preprocessing, training, validation, and performance tuning.</p>
-      </div>
-      <div class="item">
-        <h3>Research Intern, CSIR-4PI</h3>
-        <span class="meta">CSIR Fourth Paradigm Institute · Aug 2024 – Oct 2024</span>
-        <p>Worked on a capsule network architecture for breast cancer detection, and implemented a two-class model that separates benign from malignant cases.</p>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <article class="project">
+  <section id="projects">
+    <div class="w">
+      <p class="eb rv">// projects</p>
+      <h2 class="rv">Things I’ve built</h2>
+      <div class="grid3">
+        <article class="card pj rv">
+          <div class="n">01</div>
           <h3>Reinforcement Enabled Physics Informed Neural Networks</h3>
           <p>A reinforcement learning enabled Physics-Informed Neural Network that solves complex, higher-order fluid dynamics equations by building the governing physical laws into training. It generates numerical solutions and graphs of the results automatically, for equations that are hard to solve analytically.</p>
-          <p class="tags">Reinforcement learning, PINN, Python</p>
+          <div class="tg"><span>Reinforcement learning</span><span>PINN</span><span>Python</span></div>
         </article>
-        <article class="project">
+        <article class="card pj rv">
+          <div class="n">02</div>
           <h3>Mobile Vision Transformers for Paddy Disease Classification</h3>
-          <p>A system that identifies paddy diseases from leaf images using Mobile Vision Transformers. I used LIME for explainable AI, so the model's predictions can be checked against the leaf features that drove them.</p>
-          <p class="tags">MViT, Explainable AI, LIME, Python</p>
+          <p>A system that identifies paddy diseases from leaf images using Mobile Vision Transformers. I used LIME for explainable AI, so the model’s predictions can be checked against the leaf features that drove them.</p>
+          <div class="tg"><span>MViT</span><span>Explainable AI</span><span>LIME</span><span>Python</span></div>
         </article>
-        <article class="project">
+        <article class="card pj rv">
+          <div class="n">03</div>
           <h3>Inventory Management System</h3>
           <p>A Python system that organizes employee, product, and sales data. It supports search and retrieval and generates sales insights to help with stock and product decisions.</p>
-          <p class="tags">Python</p>
+          <div class="tg"><span>Python</span></div>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="skills">
-        <li>Python</li><li>Artificial Intelligence</li><li>Machine Learning</li><li>SQL</li>
-        <li>Power BI</li><li>HTML</li><li>CSS</li><li>Git</li><li>UML</li><li>VS Code</li><li>MS Office</li>
+  <section id="skills">
+    <div class="w">
+      <p class="eb rv">// skills</p>
+      <h2 class="rv">Tools I use</h2>
+      <ul class="sk rv">
+        <li>Python</li><li>Artificial Intelligence</li><li>Machine Learning</li><li>SQL</li><li>Power BI</li>
+        <li>HTML</li><li>CSS</li><li>Git</li><li>UML</li><li>VS Code</li><li>MS Office</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="education">
-      <h2>Education, certificates and activities</h2>
-      <div class="item">
-        <h3>B.E. in Information Science</h3>
-        <span class="meta">Jyothy Institute of Technology · Dec 2021 – Jun 2025 · 7.8 CGPA</span>
+  <section id="education">
+    <div class="w">
+      <p class="eb rv">// education</p>
+      <h2 class="rv">Learning and activities</h2>
+      <div class="eg">
+        <div class="card wide rv">
+          <span class="k">DEGREE</span>
+          <h3>B.E. in Information Science</h3>
+          <p class="muted">Jyothy Institute of Technology · Dec 2021 – Jun 2025 · 7.8 CGPA</p>
+        </div>
+        <div class="card rv">
+          <span class="k">CERTIFICATE</span>
+          <h3>Machine Learning with Python</h3>
+          <p class="muted">IBM</p>
+        </div>
+        <div class="card rv">
+          <span class="k">CERTIFICATE</span>
+          <h3>Data Visualization with Python</h3>
+          <p class="muted">IBM</p>
+        </div>
+        <div class="card wide rv">
+          <span class="k">ACTIVITY</span>
+          <h3>Caterpillar Robo Oceana</h3>
+          <p class="muted">Shaastra ’23, IIT Madras · Jan 2023</p>
+          <p>Our team finished in the top 7 among more than 20 teams.</p>
+        </div>
       </div>
-      <div class="item">
-        <h3>Machine Learning with Python</h3>
-        <span class="meta">IBM certificate</span>
-      </div>
-      <div class="item">
-        <h3>Data Visualization with Python</h3>
-        <span class="meta">IBM certificate</span>
-      </div>
-      <div class="item">
-        <h3>Caterpillar Robo Oceana</h3>
-        <span class="meta">Shaastra '23, IIT Madras · Jan 2023</span>
-        <p>Our team finished in the top 7 among more than 20 teams.</p>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p class="muted" style="margin-bottom:1.2rem">The quickest way to reach me is email: <a href="mailto:sriesha54@gmail.com">sriesha54@gmail.com</a></p>
-      <form action="https://formspree.io/f/mqpbprqg" method="POST">
+  <section id="contact">
+    <div class="w cg">
+      <div class="rv">
+        <p class="eb">// contact</p>
+        <h2>Let’s <span class="gt">talk.</span></h2>
+        <p class="big">I’m open to opportunities and happy to chat about projects. The quickest way to reach me is email.</p>
+        <div class="row">
+          <a class="btn p" href="mailto:sriesha54@gmail.com">sriesha54@gmail.com</a>
+          <a class="btn soc" href="https://github.com/Shreesha04" aria-label="GitHub"><svg class="ic"><use href="#gh"/></svg></a>
+          <a class="btn soc" href="https://www.linkedin.com/in/shreesha-r/" aria-label="LinkedIn"><svg class="ic"><use href="#li"/></svg></a>
+        </div>
+      </div>
+      <form class="card rv" action="https://formspree.io/f/mqpbprqg" method="POST">
         <div><label for="n">Name</label><input id="n" name="name" required></div>
         <div><label for="e">Email</label><input id="e" name="email" type="email" required></div>
         <div><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
-        <button class="btn primary" type="submit">Send message</button>
+        <button class="btn p" type="submit">Send message</button>
       </form>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <footer>© <span id="y"></span> Shreesha</footer>
-  </main>
-</div>
+<footer>© <span id="y"></span> Shreesha</footer>
+
 <script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('y').textContent = new Date().getFullYear();
-const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const a=links.find(l=>l.hash==='#'+e.target.id);if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('main section').forEach(s=>io.observe(s));
+
+/* mobile menu */
+const nav = document.querySelector('nav'), burger = document.querySelector('.burger');
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
+nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+/* typing text */
+const words = ['Machine Learning', 'AI Research', 'Explainable AI', 'Data Visualization'], rot = document.getElementById('rot');
+if (reduce) rot.textContent = words[0];
+else { let w = 0, i = 0, del = false;
+  (function t() { const x = words[w]; rot.textContent = x.slice(0, i);
+    if (!del && i === x.length) { del = true; return setTimeout(t, 1400); }
+    if (del && i === 0) { del = false; w = (w + 1) % words.length; }
+    i += del ? -1 : 1; setTimeout(t, del ? 40 : 80); })(); }
+
+/* reveal on scroll */
+document.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) % 4) * 80 + 'ms'; });
+const rio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; rio.unobserve(e.target); e.target.classList.add('in');
+  setTimeout(() => { e.target.classList.remove('rv', 'in'); e.target.style.transitionDelay = ''; }, 1300);
+}), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+
+/* count-up numbers */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, end = +el.dataset.count, d = +el.dataset.dec || 0;
+  if (reduce) { el.textContent = end.toFixed(d); return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min((t - t0) / 1200, 1); el.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(d); if (p < 1) requestAnimationFrame(f); })(t0);
+}), { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+/* active nav link */
+const links = [...document.querySelectorAll('nav a')];
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.hash === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => sio.observe(s));
+
+/* neural-network background */
+const cv = document.getElementById('net'), cx = cv.getContext('2d');
+let W, H, N = [], on = false;
+function size() {
+  const r = cv.parentNode.getBoundingClientRect(); W = cv.width = r.width; H = cv.height = r.height;
+  N = Array.from({ length: Math.min(Math.round(W * H / 20000), 70) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }));
+}
+function draw() {
+  cx.clearRect(0, 0, W, H);
+  for (const a of N) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+  for (let i = 0; i < N.length; i++) {
+    const a = N[i]; cx.fillStyle = 'rgba(34,211,238,.75)'; cx.beginPath(); cx.arc(a.x, a.y, 1.8, 0, 6.283); cx.fill();
+    for (let j = i + 1; j < N.length; j++) {
+      const b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 140) { cx.strokeStyle = 'rgba(124,92,255,' + (1 - d / 140) * .55 + ')'; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+  }
+}
+function loop() { draw(); if (on && !reduce) requestAnimationFrame(loop); }
+size();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); draw(); }, 200); });
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; loop(); } else if (!e.isIntersecting) on = false; }).observe(cv.parentNode);
 </script>
 </body>
 </html>
